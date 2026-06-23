@@ -5,34 +5,47 @@
 ```
 mat2/
 ├── README.md
-├── materyaller/
-│   ├── hoca-konular.pdf       ← hocanın verdiği PDF buraya
-│   └── fotolar/               ← final sorusu fotoğrafları buraya
+├── materials/
+│   ├── main.pdf           ← hocanın verdiği ders/soru PDF'i
+│   └── imgs/              ← final sınavında çıkmış soru görselleri
 │       ├── soru1.jpg
 │       └── ...
-├── kalip-01.md                ← Claude'un ürettiği ders dosyaları
-├── kalip-02.md
-└── ...
+└── kalip-01.md            ← Claude'un ürettiği kalıp ders dosyaları
+    kalip-02.md
+    ...
 ```
+
+---
+
+## Materyaller
+
+### `materials/main.pdf`
+Hocanın verdiği ana PDF. İçinde final ve bütünleme sınavı kapsamındaki **tüm konular** var, her konudan çözülmüş örnekler içeriyor. Bu PDF'e bakarak hangi konulardan soru gelebileceği anlaşılıyor.
+
+### `materials/imgs/`
+`main.pdf` kapsamındaki konulardan **gerçek final sınavında çıkmış** sorular. Görseller ya direkt aynı soru ya da aynı kalıptan gelmiş varyantlar. Bütünlemede de aynı kalıptan sorulması bekleniyor.
+
+---
+
+## Çalışma Sistemi
+
+Claude, `main.pdf` ve `imgs/` içindeki soruları analiz ederek sınavda çıkabilecek soru kalıplarını tespit eder. Her kalıp için ayrı bir `kalip-XX.md` dosyası oluşturulur.
+
+### Her `kalip-XX.md` İçeriği
+
+- **Tanıma** — Bu soruyu görünce ne düşünmen lazım
+- **Şablon** — Adım adım mekanik çözüm yolu
+- **Dikkat** — Sık yapılan hatalar
+- **Varyantlar** — Hoca bunu nasıl farklı sorabilir
+- **Örnek** — Gerçek soru + tam çözüm
 
 ---
 
 ## Başlarken
 
-1. `materyaller/` klasörü oluştur
-2. `materyaller/fotolar/` klasörü oluştur
-3. PDF ve fotoğrafları yerleştir
-4. Claude'a yaz: **"materyalleri yükledim, analiz et"**
-
----
-
-## Her `kalip-XX.md` İçeriği
-
-- Soruyu tanıma — ne görünce bu kalıp?
-- Adım adım çözüm şablonu
-- Sık yapılan hatalar
-- Varyantlar — hoca nasıl farklı sorabilir?
-- Örnek soru + çözüm
+1. `main.pdf` dosyasını `materials/` altına koy
+2. Final sorusu görsellerini `materials/imgs/` altına koy
+3. Claude'a yaz: **"materyalleri yükledim, analiz et"**
 
 ---
 
@@ -40,9 +53,7 @@ mat2/
 
 | Zaman | Ne |
 |-------|----|
-| 0–1 saat | Materyal analizi → kalıp listesi |
-| 1–6 saat | Kalıp başına ~1 saat |
+| 0–1 saat | Materyal analizi → kaç kalıp var, öncelik sırası |
+| 1–6 saat | Kalıp başına ~1 saat: ders + anlama + varyant |
 | 6–7.5 saat | Karışık test soruları |
-| 7.5–8 saat | Zayıf kalıpları tekrar |
-
-
+| 7.5–8 saat | Zayıf kalan kalıpları tekrar |
