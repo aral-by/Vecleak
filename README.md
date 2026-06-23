@@ -6,7 +6,8 @@
 mat2/
 ├── README.md
 ├── materials/
-│   ├── main.pdf           ← hocanın verdiği ders/soru PDF'i
+│   ├── source/
+│   │   └── main.pdf       ← hocanın verdiği ders/soru PDF'i
 │   └── imgs/              ← final sınavında çıkmış soru görselleri
 │       ├── soru1.jpg
 │       └── ...
@@ -19,7 +20,7 @@ mat2/
 
 ## Materyaller
 
-### `materials/main.pdf`
+### `materials/source/main.pdf`
 Hocanın verdiği ana PDF. İçinde final ve bütünleme sınavı kapsamındaki **tüm konular** var, her konudan çözülmüş örnekler içeriyor. Bu PDF'e bakarak hangi konulardan soru gelebileceği anlaşılıyor.
 
 ### `materials/imgs/`
