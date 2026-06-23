@@ -44,3 +44,5 @@ mat2/
 | 1–6 saat | Kalıp başına ~1 saat |
 | 6–7.5 saat | Karışık test soruları |
 | 7.5–8 saat | Zayıf kalıpları tekrar |
+
+
