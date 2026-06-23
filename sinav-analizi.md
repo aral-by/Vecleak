@@ -1,27 +1,44 @@
-# Sınav Analizi — Öğrenci Notu
+# Sınav Analizi
 
-> Kaynak: WhatsApp grubu (22.06.2026)
-> Güvenilirlik: Tek öğrenci analizi, kesin değil ama dikkate alınmalı
+> Sınav tamamen integral. Aşağıdaki tüm konular integralin alt tipleri.
 
-## Önemli Not
-Sınav **tamamen integral** sınavı. "Trigonometri" derken ayrı bir trigonometri konusu değil — integralin içinde sin, cos, tan gibi trigonometrik fonksiyonlar olan sorular kastediliyor.
+---
 
-## Dağılım Tahmini (5 Soru)
+## Kaynak 1 — Öğrenci Analizi (22.06.2026)
 
-| Soru | Tip |
-|------|-----|
-| 1 | İçinde trigonometrik fonksiyon olan integral |
-| 2 | İçinde trigonometrik fonksiyon olan integral |
-| 3 | İçinde trigonometrik fonksiyon olan integral |
-| 4 | Çözüm yöntemi olarak trigonometrik dönüşüm gerektiren integral |
-| 5 | Resimli soru (şekil/grafik içeren integral) |
+5 sorudan:
+- 3 soru → içinde trigonometrik fonksiyon olan integral (sin, cos, tan)
+- 1 soru → çözüm yöntemi olarak trigonometrik dönüşüm/yerine koyma gerektiren integral
+- 1 soru → resimli (şekil/grafik ile verilen integral)
 
-## Destekleyen Kanıt
-- Vizede de aynı dağılım — tutarlı pattern
+Vize de aynı dağılımdaydı → tutarlı pattern.
 
-## Öncelik Sırası
-1. **Trigonometrik integral kalıpları** — en kritik, 3-4 soruda geçiyor
-2. **Resimli soru** — şekil/grafik ile verilen integral problemi
+---
 
-## Not
-Tek kişinin analizi. PDF ve görseller analiz edilince doğrulanacak.
+## Kaynak 2 — Öğrenci Analizi (22.06.2026)
+
+5 sorudan:
+- 1 soru → alan hesabı (çember de olabilir)
+- 4 soru → belirli integral, kısmi kesirler içeren
+
+---
+
+## Birleşik Yorum
+
+İki kaynağı birleştirince konu listesi:
+
+| Öncelik | Konu | Açıklama |
+|---------|------|----------|
+| ★★★ | Trigonometrik integral | sin, cos, tan içeren integraller — 3+ soruda geçiyor |
+| ★★★ | Belirli integral | Sınır değerleriyle hesaplanan integral |
+| ★★★ | Kısmi kesirler | Rasyonel fonksiyonları parçalara ayırarak integral alma |
+| ★★ | Trigonometrik dönüşüm | İntegrali çözmek için trig substitution |
+| ★★ | Alan hesabı | İki eğri arasındaki alan, çember alanı |
+
+---
+
+## Materyaller
+
+- `materials/source/pdfnin içindeki sorular.pdf` → ana PDF'den ayıklanmış tüm sorular
+- `materials/imgs/01-05.jpeg` → gerçek final sınavında çıkmış 5 soru görseli
+- `main.pdf` → henüz eklenmedi (kullanıcı ekleyecek)
