@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalıp 4 — Rasyonel Fonksiyon / Kısmi Kesirler</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0f1117; color: #e2e8f0; line-height: 1.7; padding: 2rem; }
+  .container { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 1.8rem; color: #f8fafc; border-bottom: 2px solid #06b6d4; padding-bottom: 0.5rem; margin-bottom: 0.4rem; }
+  .badge { display: inline-block; background: #0891b2; color: #fff; font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 4px; margin-bottom: 1.5rem; letter-spacing: 0.05em; }
+  h2 { font-size: 1.15rem; color: #67e8f9; margin: 2rem 0 0.6rem; }
+  p { margin-bottom: 0.8rem; }
+  .hint-box { background: #1e293b; border-left: 4px solid #06b6d4; padding: 1rem 1.2rem; border-radius: 0 8px 8px 0; margin: 0.8rem 0; }
+  .formula-card { background: #021f2e; border: 1px solid #0891b2; border-radius: 10px; padding: 1.2rem 1.5rem; margin: 1rem 0; }
+  .formula-card h3 { color: #22d3ee; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.8rem; }
+  .step { background: #1e293b; border-radius: 8px; padding: 1rem 1.2rem; margin: 0.6rem 0; counter-increment: step; }
+  .step::before { content: "Adım " counter(step); display: block; font-size: 0.75rem; font-weight: 700; color: #6ee7b7; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.4rem; }
+  .steps { counter-reset: step; }
+  .warning-box { background: #2d1b00; border-left: 4px solid #f59e0b; padding: 1rem 1.2rem; border-radius: 0 8px 8px 0; margin: 0.5rem 0; }
+  .warning-box strong { color: #fbbf24; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+  th { background: #021f2e; color: #22d3ee; padding: 0.7rem 1rem; text-align: left; font-size: 0.85rem; }
+  td { padding: 0.6rem 1rem; border-bottom: 1px solid #1e293b; font-size: 0.88rem; vertical-align: top; }
+  td:first-child { color: #94a3b8; font-size: 0.8rem; white-space: nowrap; }
+  tr:hover td { background: #1a2535; }
+  .img-container { text-align: center; margin: 1.5rem 0; }
+  .img-container img { max-width: 100%; border-radius: 10px; border: 1px solid #334155; }
+  .img-caption { font-size: 0.8rem; color: #64748b; margin-top: 0.5rem; }
+  .tab-selector { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+  .tab-btn { padding: 0.5rem 1.2rem; border: 1px solid #334155; background: #1e293b; color: #94a3b8; border-radius: 6px; cursor: pointer; font-size: 0.9rem; transition: all 0.2s; }
+  .tab-btn.active { background: #0891b2; border-color: #06b6d4; color: #fff; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .result-box { background: #14532d; border: 1px solid #22c55e; border-radius: 10px; padding: 1rem 1.5rem; margin: 1.2rem 0; }
+  .result-box .label { font-size: 0.8rem; color: #86efac; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.4rem; }
+  .type-badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; margin-right: 0.4rem; }
+  .type-a { background: #0891b2; color: #fff; }
+  .type-b { background: #7c3aed; color: #fff; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <h1>Kalıp 4 — Rasyonel Fonksiyon: Kareyi Tamamlama + Kısmi Kesirler</h1>
+  <span class="badge">★★★ PDF'DE 7 TİP VAR</span>
+
+  <div class="hint-box">
+    03.jpeg'in kalıbı. İki alt tipi var — önce hangisi olduğunu belirle.
+  </div>
+
+  <div class="img-container">
+    <img src="materials/imgs/03.jpeg" alt="Sınav Sorusu 03">
+    <div class="img-caption">03.jpeg — Gerçek final sınavı sorusu: $\displaystyle\int \dfrac{1}{x^2+5x+1}\,dx$</div>
+  </div>
+
+  <h2>Önce Karar Ver: Hangi Tip?</h2>
+  <table>
+    <tr><th>Kontrol</th><th>Yöntem</th></tr>
+    <tr>
+      <td><span class="type-a">Tip A</span></td>
+      <td>Payda bölünemiyor ($\Delta < 0$, discriminant negatif) → <strong>Kareyi Tamamla</strong> → arctan veya ln</td>
+    </tr>
+    <tr>
+      <td><span class="type-b">Tip B</span></td>
+      <td>Payda çarpanlara ayrılıyor ($\Delta \geq 0$) → <strong>Kısmi Kesirler</strong></td>
+    </tr>
+  </table>
+
+  <div class="hint-box">
+    <strong>Discriminant kontrolü:</strong> $ax^2+bx+c$ için $\Delta = b^2 - 4ac$<br>
+    $\Delta < 0$ → Tip A (bölünmez) &nbsp;|&nbsp; $\Delta \geq 0$ → Tip B (bölünür)
+  </div>
+
+  <div class="tab-selector">
+    <button class="tab-btn active" onclick="switchTab('a', this)">Tip A — Kareyi Tamamlama</button>
+    <button class="tab-btn" onclick="switchTab('b', this)">Tip B — Kısmi Kesirler</button>
+  </div>
+
+  <div id="tab-a" class="tab-content active">
+    <p style="color:#94a3b8; font-size:0.9rem; margin-bottom:0.4rem;">
+      Soru (03.jpeg): $\displaystyle\int \dfrac{1}{x^2+5x+1}\,dx$
+    </p>
+    <p style="font-size:0.85rem; color:#64748b;">$\Delta = 25-4 = 21 > 0$ → aslında Tip B, ama kareyi tamamlama yöntemi her zaman işe yarar.</p>
+
+    <div class="steps">
+      <div class="step">
+        Paydayı kareyi tamamlayarak yaz. Formül: $x^2+bx+c = \left(x+\dfrac{b}{2}\right)^2 + c - \dfrac{b^2}{4}$
+        $$x^2+5x+1 = \left(x+\frac{5}{2}\right)^2 - \frac{25}{4} + \frac{4}{4} = \left(x+\frac{5}{2}\right)^2 - \frac{21}{4}$$
+      </div>
+      <div class="step">
+        Hangi formül? Paydadaki işarete bak:
+        <ul style="margin-left:1.5rem; margin-top:0.4rem;">
+          <li>$(x+a)^2 - b^2$ → <strong>ln formülü</strong></li>
+          <li>$(x+a)^2 + b^2$ → <strong>arctan formülü</strong></li>
+        </ul>
+        Burada <strong>eksi</strong> işaret → <strong>ln formülü</strong>
+      </div>
+      <div class="step">
+        $u = x + \dfrac{5}{2}$, $\;a = \dfrac{\sqrt{21}}{2}$ koy:
+        $$\int \frac{1}{u^2 - a^2}\,du = \frac{1}{2a}\ln\left|\frac{u-a}{u+a}\right| + C$$
+        $$= \frac{1}{\sqrt{21}}\ln\left|\frac{2x+5-\sqrt{21}}{2x+5+\sqrt{21}}\right| + C$$
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <h3>Formül Kartı — Kareyi Tamamlama</h3>
+      $$x^2+bx+c \;=\; \left(x+\frac{b}{2}\right)^2 + \left(c - \frac{b^2}{4}\right)$$
+      $$\int \frac{1}{(x+a)^2+b^2}\,dx = \frac{1}{b}\arctan\frac{x+a}{b} + C$$
+      $$\int \frac{1}{(x+a)^2-b^2}\,dx = \frac{1}{2b}\ln\left|\frac{x+a-b}{x+a+b}\right| + C$$
+    </div>
+  </div>
+
+  <div id="tab-b" class="tab-content">
+    <h3 style="color:#a78bfa; margin-bottom:0.8rem; font-size:1rem;">Kısmi Kesirler — Temel Şablon</h3>
+    <p style="font-size:0.9rem; color:#94a3b8;">
+      Rasyonel fonksiyonu daha basit kesirlerin toplamına ayır, her birini ayrı integral al.
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        Paydayı çarpanlarına ayır. Örnek: $\dfrac{1}{(x-1)(x+2)}$
+      </div>
+      <div class="step">
+        Her çarpan için pay yaz:
+        $$\frac{1}{(x-1)(x+2)} = \frac{A}{x-1} + \frac{B}{x+2}$$
+      </div>
+      <div class="step">
+        Her iki tarafı ortak paydayla çarp:
+        $$1 = A(x+2) + B(x-1)$$
+      </div>
+      <div class="step">
+        Paydayı sıfır yapan $x$ değerlerini koy:
+        <ul style="margin-left:1.5rem; margin-top:0.4rem;">
+          <li>$x=1$: $1 = 3A \implies A = \dfrac{1}{3}$</li>
+          <li>$x=-2$: $1 = -3B \implies B = -\dfrac{1}{3}$</li>
+        </ul>
+      </div>
+      <div class="step">
+        İntegral al:
+        $$\int\left[\frac{1/3}{x-1} - \frac{1/3}{x+2}\right]dx = \frac{1}{3}\ln|x-1| - \frac{1}{3}\ln|x+2| + C$$
+      </div>
+    </div>
+
+    <h3 style="color:#a78bfa; margin: 1.5rem 0 0.8rem; font-size:1rem;">PDF'deki 7 Tip</h3>
+    <table>
+      <tr><th>Tip</th><th>Payda Örneği</th><th>Ayrışım</th></tr>
+      <tr><td>Farklı lineer</td><td>$(x-1)(x+2)(2x+3)$</td><td>$\dfrac{A}{x-1}+\dfrac{B}{x+2}+\dfrac{C}{2x+3}$</td></tr>
+      <tr><td>Tekrarlı lineer</td><td>$(x-2)^2$</td><td>$\dfrac{A}{x-2}+\dfrac{B}{(x-2)^2}$</td></tr>
+      <tr><td>Tekrarlı + lineer</td><td>$(x-1)^2(x+1)(x+2)$</td><td>$\dfrac{A}{x-1}+\dfrac{B}{(x-1)^2}+\dfrac{C}{x+1}+\dfrac{D}{x+2}$</td></tr>
+      <tr><td>Lineer + karesel</td><td>$(x+1)(x^2+4)$</td><td>$\dfrac{A}{x+1}+\dfrac{Bx+C}{x^2+4}$</td></tr>
+      <tr><td>Karmaşık karesel</td><td>$(3x+2)(4x^2+5x+6)$</td><td>$\dfrac{A}{3x+2}+\dfrac{Bx+C}{4x^2+5x+6}$</td></tr>
+      <tr><td>Yüksek pay</td><td>pay derecesi $\geq$ payda</td><td>Önce bölme yap, sonra kısmi kesir</td></tr>
+      <tr><td>Tekrarlı karesel</td><td>$x(x^2+1)^2$</td><td>$\dfrac{A}{x}+\dfrac{Bx+C}{x^2+1}+\dfrac{Dx+E}{(x^2+1)^2}$</td></tr>
+    </table>
+
+    <div class="warning-box"><strong>Kural:</strong> Tekrarlı çarpan $(x-a)^n$ → $n$ tane terim yaz: $\dfrac{A_1}{x-a}+\dfrac{A_2}{(x-a)^2}+\cdots+\dfrac{A_n}{(x-a)^n}$</div>
+    <div class="warning-box"><strong>Kural:</strong> Bölünemeyen karesel çarpan $(x^2+bx+c)$ → pay $Bx+C$ olmalı, sadece sabit değil.</div>
+  </div>
+
+  <h2>Sık Yapılan Hatalar</h2>
+  <div class="warning-box"><strong>Dikkat:</strong> Discriminant kontrolü yapmadan kısmi kesire geçme — önce paydanın ayrışıp ayrışmadığına bak.</div>
+  <div class="warning-box"><strong>Dikkat:</strong> Kareyi tamamlarken $(b/2)^2$ değil $b^2/4$ çıkar: $\left(\dfrac{5}{2}\right)^2 = \dfrac{25}{4}$</div>
+  <div class="warning-box"><strong>Dikkat:</strong> Pay derecesi ≥ payda derecesiyse önce polinomsal bölme yap.</div>
+
+</div>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

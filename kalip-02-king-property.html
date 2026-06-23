@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalıp 2 — King's Property</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0f1117; color: #e2e8f0; line-height: 1.7; padding: 2rem; }
+  .container { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 1.8rem; color: #f8fafc; border-bottom: 2px solid #3b82f6; padding-bottom: 0.5rem; margin-bottom: 0.4rem; }
+  .badge { display: inline-block; background: #dc2626; color: #fff; font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 4px; margin-bottom: 1.5rem; letter-spacing: 0.05em; }
+  h2 { font-size: 1.15rem; color: #93c5fd; margin: 2rem 0 0.6rem; }
+  p { margin-bottom: 0.8rem; }
+  .hint-box { background: #1e293b; border-left: 4px solid #3b82f6; padding: 1rem 1.2rem; border-radius: 0 8px 8px 0; margin: 0.8rem 0; }
+  .formula-card { background: #1a2744; border: 1px solid #3b82f6; border-radius: 10px; padding: 1.2rem 1.5rem; margin: 1rem 0; }
+  .formula-card h3 { color: #60a5fa; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.8rem; }
+  .step { background: #1e293b; border-radius: 8px; padding: 1rem 1.2rem; margin: 0.6rem 0; counter-increment: step; }
+  .step::before { content: "Adım " counter(step); display: block; font-size: 0.75rem; font-weight: 700; color: #6ee7b7; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.4rem; }
+  .steps { counter-reset: step; }
+  .result-box { background: #14532d; border: 1px solid #22c55e; border-radius: 10px; padding: 1.2rem 1.5rem; margin: 1.5rem 0; text-align: center; }
+  .result-box .label { font-size: 0.8rem; color: #86efac; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.5rem; }
+  .warning-box { background: #2d1b00; border-left: 4px solid #f59e0b; padding: 1rem 1.2rem; border-radius: 0 8px 8px 0; margin: 0.5rem 0; }
+  .warning-box strong { color: #fbbf24; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+  th { background: #1e3a5f; color: #93c5fd; padding: 0.6rem 1rem; text-align: left; font-size: 0.85rem; }
+  td { padding: 0.6rem 1rem; border-bottom: 1px solid #1e293b; font-size: 0.9rem; }
+  tr:hover td { background: #1e293b; }
+  .img-container { text-align: center; margin: 1.5rem 0; }
+  .img-container img { max-width: 100%; border-radius: 10px; border: 1px solid #334155; }
+  .img-caption { font-size: 0.8rem; color: #64748b; margin-top: 0.5rem; }
+  .tag { display: inline-block; background: #1e3a5f; color: #60a5fa; font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 4px; margin-right: 0.3rem; }
+  .variant { background: #1e293b; border-radius: 8px; padding: 0.8rem 1.2rem; margin: 0.5rem 0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <h1>Kalıp 2 — King's Property ile Belirli İntegral</h1>
+  <span class="badge">★★★ KESİN ÇIKACAK</span>
+
+  <div class="hint-box">
+    04.jpeg ile bire bir aynı soru PDF'de de mevcut. Bu kalıbı bilmek = garantili puan.
+  </div>
+
+  <div class="img-container">
+    <img src="materials/imgs/04.jpeg" alt="Sınav Sorusu 04">
+    <div class="img-caption">04.jpeg — Gerçek final sınavı sorusu</div>
+  </div>
+
+  <h2>Soruyu Tanıma</h2>
+  <p>Şunu görünce bu kalıp:</p>
+  <ul style="margin-left:1.5rem; margin-bottom:0.8rem;">
+    <li>Belirli integral, sınırlar $0$'dan $\pi$'ye (veya $0$'dan $a$'ya)</li>
+    <li>Payda trigonometrik, pay'da <strong>hem $x$ hem trig</strong> var</li>
+    <li>Örnek: pay'da $x$ yalnız başına duruyor</li>
+  </ul>
+
+  <div class="hint-box">
+    <strong>Anahtar işaret:</strong> Payda saf trig, pay'da yalnız $x$ veya $x \cdot \text{trig}(x)$ var.<br>
+    $$\int_0^{\pi} \frac{\boldsymbol{x}}{1 + \cos^2 x} \, dx$$
+  </div>
+
+  <h2>King's Property</h2>
+  <div class="formula-card">
+    <h3>Temel Formül</h3>
+    $$\int_0^{a} f(x) \, dx \;=\; \int_0^{a} f(a - x) \, dx$$
+    <p style="margin-top:0.8rem; font-size:0.9rem; color:#94a3b8;">
+      İntegral içindeki $x$'in yerine $(a - x)$ yazabilirsin, sonuç değişmez.
+    </p>
+  </div>
+
+  <h2>Adım Adım Çözüm</h2>
+  <p style="margin-bottom:0.4rem; color:#94a3b8;">Soru: $\displaystyle\int_0^{\pi} \dfrac{x}{1 + \cos^2 x} \, dx$</p>
+
+  <div class="steps">
+    <div class="step">
+      İntegrale isim ver:
+      $$I = \int_0^{\pi} \frac{x}{1 + \cos^2 x} \, dx$$
+    </div>
+
+    <div class="step">
+      King's Property uygula — $x$ yerine $(\pi - x)$ yaz:
+      $$I = \int_0^{\pi} \frac{\pi - x}{1 + \cos^2(\pi - x)} \, dx$$
+    </div>
+
+    <div class="step">
+      $\cos(\pi - x) = -\cos x$ olduğundan $\cos^2(\pi - x) = \cos^2 x$ (eksi kaybolur):
+      $$I = \int_0^{\pi} \frac{\pi - x}{1 + \cos^2 x} \, dx$$
+    </div>
+
+    <div class="step">
+      İlk $I$ ile topla (sol taraf $2I$, sağda $x + (\pi-x) = \pi$):
+      $$I + I = \int_0^{\pi} \frac{x + (\pi - x)}{1 + \cos^2 x} \, dx$$
+      $$2I = \pi \int_0^{\pi} \frac{1}{1 + \cos^2 x} \, dx$$
+    </div>
+
+    <div class="step">
+      $\displaystyle\int_0^{\pi} \frac{1}{1+\cos^2 x}\,dx$ hesapla. Simetri ile:
+      $$\int_0^{\pi} = 2\int_0^{\pi/2}$$
+      Payı ve paydayı $\cos^2 x$'e böl:
+      $$2\int_0^{\pi/2} \frac{\sec^2 x}{\tan^2 x + 2}\,dx$$
+      $t = \tan x$, $dt = \sec^2 x\,dx$, sınırlar $0 \to \infty$:
+      $$= 2\int_0^{\infty} \frac{1}{t^2 + 2}\,dt = 2 \cdot \frac{1}{\sqrt{2}}\arctan\!\left(\frac{t}{\sqrt{2}}\right)\Bigg|_0^{\infty} = 2 \cdot \frac{1}{\sqrt{2}} \cdot \frac{\pi}{2} = \frac{\pi}{\sqrt{2}}$$
+    </div>
+
+    <div class="step">
+      Geri koy:
+      $$2I = \pi \cdot \frac{\pi}{\sqrt{2}} = \frac{\pi^2}{\sqrt{2}}$$
+    </div>
+  </div>
+
+  <div class="result-box">
+    <div class="label">Sonuç</div>
+    $$\int_0^{\pi} \frac{x}{1 + \cos^2 x} \, dx \;=\; \frac{\pi^2}{2\sqrt{2}} \;=\; \frac{\pi^2\sqrt{2}}{4}$$
+  </div>
+
+  <h2>Sık Yapılan Hatalar</h2>
+  <div class="warning-box"><strong>Dikkat:</strong> $\cos(\pi - x) = -\cos x$ ama $\cos^2(\pi - x) = +\cos^2 x$ — eksi kaybolur!</div>
+  <div class="warning-box"><strong>Dikkat:</strong> $\displaystyle\int_0^{\pi} \frac{1}{1+\cos^2 x}$ için direkt substitution yapma — önce $[0,\pi/2]$ aralığına böl.</div>
+  <div class="warning-box"><strong>Dikkat:</strong> $t = \tan x$ koyunca sınır $x = \pi/2 \to t = \infty$, değil $0$.</div>
+
+  <h2>Formül Kartı</h2>
+  <div class="formula-card">
+    <h3>Ezber Listesi</h3>
+    $$\int_0^{a} f(x)\,dx = \int_0^{a} f(a-x)\,dx \quad \text{(King's Property)}$$
+    $$\cos(\pi - x) = -\cos x \qquad \sin(\pi - x) = \sin x$$
+    $$\int_0^{\infty} \frac{1}{t^2 + a^2}\,dt = \frac{\pi}{2a}$$
+    $$\int \frac{1}{t^2 + a^2}\,dt = \frac{1}{a}\arctan\!\frac{t}{a} + C$$
+  </div>
+
+  <h2>Varyantlar — Hoca Nasıl Farklı Sorabilir?</h2>
+  <div class="variant">
+    <span class="tag">Varyant 1</span>
+    $\displaystyle\int_0^{\pi} \frac{x \sin x}{1 + \cos^2 x}\,dx$ — aynı kalıp, pay'da $x\sin x$
+  </div>
+  <div class="variant">
+    <span class="tag">Varyant 2</span>
+    $\displaystyle\int_0^{\pi} \frac{x}{a^2\cos^2 x + b^2\sin^2 x}\,dx$ — PDF'de de bu tip var
+  </div>
+  <div class="variant">
+    <span class="tag">Varyant 3</span>
+    $\displaystyle\int_0^{\pi/2} \frac{x}{\sin x + \cos x}\,dx$ — burada $a = \pi/2$
+  </div>
+  <p style="margin-top:0.8rem; color:#94a3b8; font-size:0.9rem;">
+    Tanıma ipucu aynı: <strong>payda saf trig, pay'da $x$ var → King's Property</strong>.
+  </p>
+
+</div>
+</body>
+</html>
