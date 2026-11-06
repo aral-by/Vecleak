@@ -1,4 +1,4 @@
-"""Perde: a keyed, distance-preserving cloak for embedding vectors.
+"""vecleak: a keyed, distance-preserving cloak for embedding vectors.
 
 Transform (the rotation variant of DCPE "scale-and-perturb"):
 
@@ -23,7 +23,7 @@ import secrets
 
 import numpy as np
 
-_DOMAIN = b"perde/v1/"
+_DOMAIN = b"vecleak/v1/"
 
 
 def _derive_seed(key: bytes, label: bytes) -> int:

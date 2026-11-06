@@ -27,7 +27,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from perde import (  # noqa: E402
+from vecleak import (  # noqa: E402
     VectorCloak,
     alignment_attack,
     mean_cosine,

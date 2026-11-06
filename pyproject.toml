@@ -1,5 +1,5 @@
 [project]
-name = "perde"
+name = "vecleak"
 version = "0.1.0"
 description = "Attack lab for distance-preserving encryption of text embeddings"
 requires-python = ">=3.10"
@@ -10,7 +10,7 @@ bench = ["matplotlib>=3.8", "sentence-transformers>=3.0", "datasets>=2.19"]
 test = ["pytest>=8"]
 
 [tool.setuptools]
-packages = ["perde"]
+packages = ["vecleak"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

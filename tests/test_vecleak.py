@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from perde import (
+from vecleak import (
     VectorCloak,
     alignment_attack,
     mean_cosine,

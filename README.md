@@ -1,14 +1,14 @@
-# Perde
+# vecleak
 
 **How much does "encrypted" vector search actually leak?**
 
-*Perde* (Turkish for *curtain*) is an open-source attack lab for privacy-preserving
+*vecleak* is an open-source attack lab for privacy-preserving
 embedding storage. A popular way to protect a RAG vector database in an untrusted
 cloud is to apply a secret, distance-preserving transform to every embedding
 (rotation, scaling, a coordinate shuffle, and noise). The cloud can still run
 nearest-neighbour search but supposedly cannot read the vectors.
 
-Perde implements these schemes and the attacks against them, then measures
+vecleak implements these schemes and the attacks against them, then measures
 **search utility vs. leakage** on real data. All experiments here use Turkish
 sentence embeddings.
 
@@ -63,15 +63,15 @@ and fresh noise `u` uniform in the unit ball.
 
 | Attack | Attacker knowledge | Method | Code |
 |---|---|---|---|
-| Known-plaintext | m (plaintext, ciphertext) pairs | Orthogonal Procrustes, closed form via SVD | `perde.procrustes_attack` |
-| Ciphertext-only | ciphertexts + unrelated public corpus | Spectral init → greedy sign search → progressive mutual-NN Procrustes (MUSE/VecMap-style) → restarts ranked by an unsupervised score | `perde.alignment_attack` |
+| Known-plaintext | m (plaintext, ciphertext) pairs | Orthogonal Procrustes, closed form via SVD | `vecleak.procrustes_attack` |
+| Ciphertext-only | ciphertexts + unrelated public corpus | Spectral init → greedy sign search → progressive mutual-NN Procrustes (MUSE/VecMap-style) → restarts ranked by an unsupervised score | `vecleak.alignment_attack` |
 
 The restart score (mean best cosine between decrypted ciphertexts and the public
 corpus) needs no ground truth. On this data it correlates ≈ 1.0 with true recovery
 quality, so the attacker always picks the best run.
 
 Leakage metrics: cosine between recovered and true vectors, re-identification rate,
-and topic leak@k (`perde.attacks`). Utility metric: recall@10 (`perde.metrics`).
+and topic leak@k (`vecleak.attacks`). Utility metric: recall@10 (`vecleak.metrics`).
 
 ## Reproduce
 
@@ -98,7 +98,7 @@ anchor sentences, and queries are paraphrases of stored documents. Encoder:
     plus AES-GCM-encrypted exact vectors reranked on the client.
   - Metric-DP noise and secret dimensionality reduction.
   - Comparison against cryptographic private search (Compass, Pacmann).
-- [ ] **Phase 4: `perde audit`.** A CLI that runs every attack against *your*
+- [ ] **Phase 4: `vecleak audit`.** A CLI that runs every attack against *your*
       protection scheme and vector store and reports the utility/leakage trade-off.
 
 ## Related work
@@ -110,11 +110,11 @@ embedding-level DP, and cryptographic private nearest-neighbour search.
 ## Project layout
 
 ```
-perde/core.py          VectorCloak: rotation / permutation + scale + ball noise
-perde/attacks.py       Procrustes and alignment attacks, leakage metrics
-perde/metrics.py       recall@k
+vecleak/core.py          VectorCloak: rotation / permutation + scale + ball noise
+vecleak/attacks.py       Procrustes and alignment attacks, leakage metrics
+vecleak/metrics.py       recall@k
 experiments/benchmark.py
-tests/test_perde.py
+tests/test_vecleak.py
 results/               CSV + figures from the Turkish benchmark
 docs/literature.md
 ```
