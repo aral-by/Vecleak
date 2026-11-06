@@ -179,6 +179,8 @@ def label_attack(labels_known: list[str], x_known: np.ndarray, labels_target: li
     with no known document fall back to `fallback` (e.g. a public-corpus mean).
     """
     sums: dict[str, np.ndarray] = {}
+    counts: dict[str, int] = {}
     for lab, v in zip(labels_known, x_known):
         sums[lab] = sums.get(lab, 0) + v
-    return np.stack([sums.get(lab, fallback) for lab in labels_target])
+        counts[lab] = counts.get(lab, 0) + 1
+    return np.stack([sums[lab] / counts[lab] if lab in sums else fallback for lab in labels_target])

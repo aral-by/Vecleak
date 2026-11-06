@@ -75,6 +75,6 @@ def test_partial_probe_downloads_less():
 def test_label_attack_returns_bucket_means():
     x = _data(n=4, d=3)
     est = label_attack(["a", "a", "b"], x[:3], ["a", "b", "c"], fallback=np.zeros(3))
-    assert np.allclose(est[0], x[0] + x[1])
+    assert np.allclose(est[0], (x[0] + x[1]) / 2)
     assert np.allclose(est[1], x[2])
     assert np.allclose(est[2], 0)

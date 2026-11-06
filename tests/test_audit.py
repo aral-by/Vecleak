@@ -63,8 +63,10 @@ def _anisotropic(n, d, seed):
 def test_rotation_is_flagged_by_ciphertext_only_attack():
     # The ciphertext-only attack depends on the data distribution: use a corpus where
     # it is known to work. Its failure on other data is not evidence of safety.
+    # noise=0 keeps the test deterministic (cloak noise comes from the OS CSPRNG);
+    # noisy settings are covered by the benchmarks.
     docs, public = _anisotropic(3000, 48, 1), _anisotropic(3000, 48, 2)
-    server = VectorCloak(48, KEY, noise=0.1).encrypt(docs)
+    server = VectorCloak(48, KEY, noise=0.0).encrypt(docs)
     r = run_audit(docs, server, public=public, known_counts=(100,))
     assert r.ciphertext_only["reconstruction_gain"] > 0.5
     assert r.verdict["level"] == "CRITICAL"

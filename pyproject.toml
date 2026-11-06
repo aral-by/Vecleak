@@ -3,6 +3,8 @@ name = "vecleak"
 version = "0.1.0"
 description = "Audit how much protected embedding stores leak: attacks, defenses and a black-box CLI"
 requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "MIT" }
 dependencies = ["numpy>=1.26", "cryptography>=42"]
 
 [project.scripts]
@@ -14,6 +16,10 @@ chroma = ["chromadb>=0.5"]
 plots = ["matplotlib>=3.8"]
 bench = ["matplotlib>=3.8", "sentence-transformers>=3.0", "datasets>=2.19"]
 test = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
 packages = ["vecleak"]

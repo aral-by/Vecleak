@@ -96,9 +96,11 @@ def ridge_decoder(s_known: np.ndarray, x_known: np.ndarray, lam: float | None = 
 
 def label_means(labels_known, x_known, labels_target, fallback):
     sums: dict = {}
+    counts: dict = {}
     for lab, v in zip(labels_known, x_known):
         sums[lab] = sums.get(lab, 0) + v
-    return np.stack([sums.get(lab, fallback) for lab in labels_target])
+        counts[lab] = counts.get(lab, 0) + 1
+    return np.stack([sums[lab] / counts[lab] if lab in sums else fallback for lab in labels_target])
 
 
 def knn_overlap(plain: np.ndarray, server: np.ndarray, k: int = 10, sample: int = 1000, seed: int = 0) -> float:

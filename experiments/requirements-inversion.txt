@@ -1,0 +1,8 @@
+# Separate environment for experiments/text_inversion.py (vec2text needs transformers < 4.47)
+transformers==4.46.3
+vec2text==0.0.13
+torch
+numpy
+datasets
+sacrebleu
+cryptography
