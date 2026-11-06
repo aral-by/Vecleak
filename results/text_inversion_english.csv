@@ -1,0 +1,8 @@
+condition,vector_cosine,bleu,token_f1,exact_match
+true embedding (upper bound),1.0,58.3,0.881,0.36
+no access: public mean (lower bound),0.461,0.9,0.158,0.0
+rotate-and-perturb β=0.0: ciphertext-only,0.484,1.2,0.203,0.0
+"rotate-and-perturb β=0.0: 1,000 known docs",1.0,58.3,0.881,0.36
+rotate-and-perturb β=0.2: ciphertext-only,0.457,0.9,0.179,0.0
+"rotate-and-perturb β=0.2: 1,000 known docs",0.96,10.6,0.484,0.01
+"label-only buckets (128): 1,000 known docs",0.549,2.1,0.227,0.0
