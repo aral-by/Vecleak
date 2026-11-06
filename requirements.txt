@@ -1,0 +1,6 @@
+numpy>=1.26
+matplotlib>=3.8
+pytest>=8
+# only needed for --data turkish
+sentence-transformers>=3.0
+datasets>=2.19
