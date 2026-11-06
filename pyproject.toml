@@ -1,11 +1,17 @@
 [project]
 name = "vecleak"
 version = "0.1.0"
-description = "Attack lab for distance-preserving encryption of text embeddings"
+description = "Audit how much protected embedding stores leak: attacks, defenses and a black-box CLI"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26", "cryptography>=42"]
 
+[project.scripts]
+vecleak = "vecleak.cli:main"
+
 [project.optional-dependencies]
+qdrant = ["qdrant-client>=1.9"]
+chroma = ["chromadb>=0.5"]
+plots = ["matplotlib>=3.8"]
 bench = ["matplotlib>=3.8", "sentence-transformers>=3.0", "datasets>=2.19"]
 test = ["pytest>=8"]
 

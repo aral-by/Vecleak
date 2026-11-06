@@ -8,19 +8,94 @@ cloud is to apply a secret, distance-preserving transform to every embedding
 (rotation, scaling, a coordinate shuffle, and noise). The cloud can still run
 nearest-neighbour search but supposedly cannot read the vectors.
 
-vecleak does two things:
+vecleak does three things:
 
-1. **Attack lab.** It implements these schemes and the attacks against them, then
-   measures **search utility vs. leakage** on real data.
-2. **A design that survives the lab.** In *label-only buckets*, the server never sees
+1. **`vecleak audit`.** Point it at *your* protected store (Qdrant, Chroma or
+   exported files). It runs every attack against the store as a black box and
+   returns a risk verdict with a report. See [Audit your store](#audit-your-store).
+2. **Attack lab.** It implements the common protection schemes and the attacks
+   against them, then measures **search utility vs. leakage** on real data.
+3. **A design that survives the lab.** In *label-only buckets*, the server never sees
    a vector, a distance or a score, and the leakage has a provable bound of
    ≤ log₂(#buckets) bits per document.
 
 All experiments use Turkish sentence embeddings.
 
-> **Status:** phases 1–2 of 4 are complete. `VectorCloak` is the *object under test*:
+> **Status:** the audit CLI, the attack lab and the bucket design are complete.
+> Text-level inversion (phase 3) is next. `VectorCloak` is the *object under test*:
 > do **not** use it to protect real data. `ClusteredClient` is a research prototype.
 > Read [Limitations](#limitations) before relying on it.
+
+---
+
+## Audit your store
+
+```bash
+git clone <this repository> && cd <it>
+pip install -e ".[qdrant,chroma,plots]"         # not on PyPI yet
+vecleak demo                                    # 1 minute, synthetic data, no downloads
+```
+
+**What you provide**, all keyed by document id:
+
+| Input | What it is | Required |
+|---|---|---|
+| `--plain` | the original embeddings of a sample of stored documents (you have these) | yes |
+| `--server` / `--qdrant` / `--chroma` | what the untrusted store holds for those documents: vectors of any dimension, or a label field (`--label-field`) | yes |
+| `--public` | embeddings of unrelated public text from the **same encoder** | recommended |
+| `--queries-plain`, `--queries-server` | queries before and after your protection, to measure search utility | optional |
+
+```bash
+# vectors stored in Qdrant
+vecleak audit --plain plain.npz --qdrant http://localhost:6333 --collection docs \
+              --public public.npy --out audit/
+
+# a label/bucket field stored in Chroma metadata
+vecleak audit --plain plain.npz --chroma ./chroma_db --collection docs --label-field bucket \
+              --public public.npy --out audit/
+
+# CI gate: exit code 1 at HIGH or worse
+vecleak audit --plain plain.npy --server server.npy --public public.npy --fail-on HIGH
+```
+
+File formats: `.npy` (row *i* is document `i`), `.npz` (`vectors` or `labels`, optional
+`ids`), and `.jsonl` (`{"id": ..., "vector": [...]}` or `{"id": ..., "label": ...}`).
+
+**What it runs.** It needs no knowledge of your scheme. For each budget, the strongest
+applicable attack is reported:
+
+| Check | Applies to | Method |
+|---|---|---|
+| Geometry exposure | vectors | 10-NN overlap and distance-rank correlation between plaintext and server view |
+| Known-plaintext reconstruction | vectors | linear decoder (ridge, any linear map, any dimension) and orthogonal Procrustes |
+| Known-plaintext reconstruction | labels | per-label mean of known documents |
+| Ciphertext-only reconstruction | vectors, same dimension | distribution alignment against `--public` |
+| Information content | labels | empirical entropy in bits per document |
+| Search utility | vectors + queries | recall@10 of server-side search |
+
+**Example reports** on the Turkish data, generated against real local Qdrant and
+Chroma instances:
+- [Rotate-and-perturb in Qdrant → **CRITICAL**](examples/turkish-qdrant-rotate-and-perturb/report.md).
+  Even without any leaked document, the attacker reaches reconstruction gain 0.77.
+  With 50 known documents, 80% of the others are re-identified.
+- [Label-only buckets in Chroma → **LOW**](examples/turkish-chroma-label-buckets/report.md),
+  at 6.9 bits per document.
+
+**Verdict rules.** These are heuristic and deliberately simple.
+*Reconstruction gain* = (cos − cos_no-access) / (1 − cos_no-access).
+
+| Level | Triggered by |
+|---|---|
+| CRITICAL | ciphertext-only reconstruction gain ≥ 0.5, **or** ≥ 50% re-identification with ≤ 100 known documents |
+| HIGH | ≥ 50% re-identification with more known documents, **or** ≥ 50% 10-NN overlap, **or** ciphertext-only topic leak ≥ 20% |
+| MODERATE | known-plaintext topic leak ≥ 10% **or** reconstruction gain ≥ 0.5 |
+| LOW | none of the above |
+
+**What a LOW verdict does *not* mean.** The audit reports only what the implemented
+attacks achieve.
+- The ciphertext-only attack depends on the data distribution and needs a server view
+  with the same dimension as the plaintext. If it fails, that is not proof of safety.
+- Non-linear decoders and text-level inversion are not run yet (phase 3).
 
 ---
 
@@ -188,8 +263,12 @@ the attacker's public corpus are disjoint sets of anchor sentences, and queries 
 - [ ] **Phase 3: end-to-end text recovery.** Feed recovered vectors to an embedding
       inverter (vec2text / GEIA-style) to translate "attacker cosine" into readable
       sentences, for both the cloak and the bucket design.
-- [ ] **Phase 4: `vecleak audit`.** A CLI that runs every attack against *your*
-      protection scheme and vector store and reports the utility/leakage trade-off.
+- [x] **Phase 4: `vecleak audit`.** A black-box CLI with Qdrant/Chroma/file inputs,
+      Markdown/JSON reports and a CI exit code.
+- [ ] **Next for the audit:**
+  - non-linear (MLP) decoders
+  - a ciphertext-only attack for non-isometric views
+  - more encoders and languages, to calibrate the verdict thresholds
 
 ## Related work
 
@@ -204,9 +283,14 @@ vecleak/core.py          VectorCloak: rotation / permutation + scale + ball nois
 vecleak/attacks.py       Procrustes and alignment attacks, leakage metrics
 vecleak/defense.py       label-only buckets: ClusteredClient, InMemoryServer, label_attack
 vecleak/metrics.py       recall@k
+vecleak/audit.py         black-box audit: attacks, metrics, verdict
+vecleak/io.py            .npy/.npz/.jsonl, Qdrant and Chroma adapters
+vecleak/report.py        Markdown/JSON/figure output
+vecleak/cli.py           `vecleak audit`, `vecleak demo`
+examples/                audit reports on the Turkish data
 experiments/benchmark.py           attacks on distance-preserving cloaks
 experiments/defense_benchmark.py   all designs under one attacker
-tests/                   unit tests (18)
+tests/                   unit and integration tests (29)
 results/                 CSV + figures from the Turkish benchmarks
 docs/literature.md
 ```

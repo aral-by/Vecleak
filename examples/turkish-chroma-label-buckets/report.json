@@ -1,0 +1,68 @@
+{
+  "n_docs": 10000,
+  "plain_dim": 384,
+  "server_kind": "labels",
+  "server_dim": null,
+  "geometry": {
+    "label_entropy_bits": 6.895212536697863,
+    "n_labels": 128,
+    "neighbours_sharing_label": 0.5369
+  },
+  "known_plaintext": [
+    {
+      "known_pairs": 10,
+      "method": "label means",
+      "cosine": 0.26715648303944955,
+      "reconstruction_gain": 0.01892174322186108,
+      "reidentification": 0.0,
+      "topic_leak_at_1": 0.003
+    },
+    {
+      "known_pairs": 50,
+      "method": "label means",
+      "cosine": 0.30121540927710294,
+      "reconstruction_gain": 0.06451738704983388,
+      "reidentification": 0.0,
+      "topic_leak_at_1": 0.0075
+    },
+    {
+      "known_pairs": 100,
+      "method": "label means",
+      "cosine": 0.35210052327593183,
+      "reconstruction_gain": 0.1326387223452313,
+      "reidentification": 0.0005,
+      "topic_leak_at_1": 0.0125
+    },
+    {
+      "known_pairs": 500,
+      "method": "label means",
+      "cosine": 0.504648172230418,
+      "reconstruction_gain": 0.3368585565229104,
+      "reidentification": 0.002,
+      "topic_leak_at_1": 0.0215
+    },
+    {
+      "known_pairs": 1000,
+      "method": "label means",
+      "cosine": 0.5574773036522497,
+      "reconstruction_gain": 0.4075824026959589,
+      "reidentification": 0.006,
+      "topic_leak_at_1": 0.0295
+    }
+  ],
+  "ciphertext_only": null,
+  "utility": null,
+  "baseline": {
+    "cosine": 0.2530223640189432,
+    "reconstruction_gain": 0.0,
+    "reidentification": 0.0,
+    "topic_leak_at_1": 0.0015
+  },
+  "verdict": {
+    "level": "LOW",
+    "reasons": [
+      "[LOW] No tested attack exceeded the risk thresholds.",
+      "[INFO] The server sees only labels: 6.9 bits per document (empirical entropy)."
+    ]
+  }
+}

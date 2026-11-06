@@ -1,0 +1,78 @@
+{
+  "n_docs": 10000,
+  "plain_dim": 384,
+  "server_kind": "vectors",
+  "server_dim": 384,
+  "geometry": {
+    "knn_overlap_at_10": 0.9005000000000002,
+    "distance_rank_correlation": 0.990272655455455
+  },
+  "known_plaintext": [
+    {
+      "known_pairs": 10,
+      "method": "linear decoder",
+      "cosine": 0.3196712319556625,
+      "reconstruction_gain": 0.08922471668001787,
+      "reidentification": 0.0,
+      "topic_leak_at_1": 0.005
+    },
+    {
+      "known_pairs": 50,
+      "method": "linear decoder",
+      "cosine": 0.6873263589205116,
+      "reconstruction_gain": 0.5814149901973535,
+      "reidentification": 0.8005,
+      "topic_leak_at_1": 0.215
+    },
+    {
+      "known_pairs": 100,
+      "method": "linear decoder",
+      "cosine": 0.8302008607539464,
+      "reconstruction_gain": 0.7726851098787653,
+      "reidentification": 0.9995,
+      "topic_leak_at_1": 0.517
+    },
+    {
+      "known_pairs": 500,
+      "method": "linear decoder",
+      "cosine": 0.9705389596463124,
+      "reconstruction_gain": 0.960559675504884,
+      "reidentification": 1.0,
+      "topic_leak_at_1": 0.8535
+    },
+    {
+      "known_pairs": 1000,
+      "method": "linear decoder",
+      "cosine": 0.9798034383720052,
+      "reconstruction_gain": 0.9729622941100917,
+      "reidentification": 1.0,
+      "topic_leak_at_1": 0.88
+    }
+  ],
+  "ciphertext_only": {
+    "method": "distribution alignment",
+    "cosine": 0.8257073714457054,
+    "reconstruction_gain": 0.766669549182173,
+    "reidentification": 1.0,
+    "topic_leak_at_1": 0.6045
+  },
+  "utility": {
+    "recall_at_10": 0.9044000000000001
+  },
+  "baseline": {
+    "cosine": 0.2530223640189432,
+    "reconstruction_gain": 0.0,
+    "reidentification": 0.0,
+    "topic_leak_at_1": 0.0015
+  },
+  "verdict": {
+    "level": "CRITICAL",
+    "reasons": [
+      "[CRITICAL] Without any leaked document, an attacker reconstructs stored vectors (cosine 0.83, reconstruction gain 0.77).",
+      "[CRITICAL] With only 50 known documents, 80% of other stored documents are re-identified.",
+      "[HIGH] The server view preserves 90% of each document's 10 nearest neighbours.",
+      "[MODERATE] With 50 known documents, the topic of 22% of other documents leaks.",
+      "[MODERATE] With 50 known documents, other documents are approximately reconstructed (reconstruction gain 0.58): their topic area is exposed."
+    ]
+  }
+}
