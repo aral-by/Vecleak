@@ -83,7 +83,11 @@ python experiments/benchmark.py --data turkish     # ~10 min on 4 CPU cores
 ```
 
 Data: the [`emrecan/all-nli-tr`](https://huggingface.co/datasets/emrecan/all-nli-tr)
-`pair` split. Stored documents and the attacker's public corpus are disjoint sets of
+`pair` split (Hugging Face user `emrecan`), a sentence-pair reformatting of
+[NLI-TR](https://huggingface.co/datasets/boun-tabi/nli_tr). NLI-TR is the Turkish
+translation of SNLI and MultiNLI (Budur, Özçelik, Güngör, Potts. *Data and
+Representation for Turkish Natural Language Inference.* EMNLP 2020) and keeps their
+licenses. We use only the `anchor` and `positive` sentences. Stored documents and the attacker's public corpus are disjoint sets of
 anchor sentences, and queries are paraphrases of stored documents. Encoder:
 [`paraphrase-multilingual-MiniLM-L12-v2`](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2).
 
