@@ -7,10 +7,16 @@ from .attacks import (
     reidentification_rate,
 )
 from .core import VectorCloak
+from .defense import ClusteredClient, InMemoryServer, ServerRecord, label_attack, spherical_kmeans
 from .metrics import recall_at_k, top_k
 
 __all__ = [
     "VectorCloak",
+    "ClusteredClient",
+    "InMemoryServer",
+    "ServerRecord",
+    "label_attack",
+    "spherical_kmeans",
     "procrustes_attack",
     "alignment_attack",
     "neighbor_leak_rate",

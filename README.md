@@ -8,12 +8,19 @@ cloud is to apply a secret, distance-preserving transform to every embedding
 (rotation, scaling, a coordinate shuffle, and noise). The cloud can still run
 nearest-neighbour search but supposedly cannot read the vectors.
 
-vecleak implements these schemes and the attacks against them, then measures
-**search utility vs. leakage** on real data. All experiments here use Turkish
-sentence embeddings.
+vecleak does two things:
 
-> **Status:** phase 1 of 4 (attack lab). `VectorCloak` in this repository is the
-> *object under test*. Do **not** use it to protect real data.
+1. **Attack lab.** It implements these schemes and the attacks against them, then
+   measures **search utility vs. leakage** on real data.
+2. **A design that survives the lab.** In *label-only buckets*, the server never sees
+   a vector, a distance or a score, and the leakage has a provable bound of
+   ≤ log₂(#buckets) bits per document.
+
+All experiments use Turkish sentence embeddings.
+
+> **Status:** phases 1–2 of 4 are complete. `VectorCloak` is the *object under test*:
+> do **not** use it to protect real data. `ClusteredClient` is a research prototype.
+> Read [Limitations](#limitations) before relying on it.
 
 ---
 
@@ -41,6 +48,85 @@ sentence embeddings.
 ![Known-plaintext attack](results/known_plaintext_turkish.png)
 
 Raw numbers: [`results/results_turkish.csv`](results/results_turkish.csv).
+
+## A design that survives the lab: label-only buckets
+
+The attacks work because the server can compute similarities, and anything that can
+compute similarities can be aligned. So the server should not get geometry at all.
+
+```
+client (holds key + centroids)                  server (any vector DB / KV store)
+──────────────────────────────                  ──────────────────────────────────
+k-means → 32–256 centroids (kept secret)
+per doc:  token = HMAC(key, bucket id)   ───►   stores (doc id, token, blob)
+          blob  = AES-256-GCM(int8 vector)
+query:    rank centroids locally
+          fetch best `nprobe` tokens     ───►   "return all records with token t"
+          decrypt + exact rerank         ◄───   encrypted blobs
+```
+
+Every store that supports a metadata filter (Qdrant, Chroma, pgvector, Elasticsearch)
+can act as the server. **Per-document leakage is at most log₂(#buckets) bits**, e.g.
+7 bits for 128 buckets. A distance-preserving cloak leaks the vector itself.
+
+**Same attacker for every design:** honest-but-curious server operator plus
+**1,000 known documents** plus a public Turkish corpus. Leakage is measured on 2,000
+other stored documents.
+
+| Design (setting) | recall@10 | download / query | attacker cosine | topic leak@1 | re-identification |
+|---|---|---|---|---|---|
+| No access at all (reference) | — | — | 0.25 | 0.1% | 0.0% |
+| Distance-preserving cloak (β = 0.1) | 0.95 | 4 KB | 0.99 | 95% | 100% |
+| Cloak + client rerank (β = 1.0, K = 300) | 0.99 | 122 KB | 0.65 | 56% | 100% |
+| Cloak + client rerank (β = 1.5, K = 300) | 0.85 | 122 KB | 0.47 | 35% | 99.7% |
+| **Label-only, 32 buckets, nprobe 8** | **0.96** | 1.0 MB | 0.52 | **0.9%** | **0.3%** |
+| **Label-only, 128 buckets, nprobe 16** | **0.95** | 536 KB | 0.55 | **2.9%** | **0.6%** |
+
+![Privacy–utility frontier](results/defense_frontier_turkish.png)
+
+**What to read from the table and figure:**
+- Label-only buckets reach the same search quality as the cloak, but cut topic
+  leakage from 95% to 1–3% and re-identification from 100% to below 1%.
+- Moving the cloak to a two-stage rerank lets it carry more noise, but it stays on
+  the wrong side of the frontier.
+- The attacker's cosine stays near 0.5 for buckets because the bucket mean is the
+  best possible estimate. Part of that number is the direction shared by all
+  embeddings: even an attacker with no access scores 0.25.
+
+The price is bandwidth: the client downloads whole buckets. With int8 payloads a
+record is 416 bytes. End-to-end search with real AES-GCM takes ~13 ms per query
+for 10,000 documents (4 CPU cores).
+
+![Bandwidth](results/defense_bandwidth_turkish.png)
+
+Raw numbers: [`results/defense_turkish.csv`](results/defense_turkish.csv).
+
+```python
+from vecleak import ClusteredClient, InMemoryServer
+
+client = ClusteredClient(key=secret_32_bytes, n_clusters=128, nprobe=16).fit(embeddings)
+server = InMemoryServer()                      # or your vector DB with a metadata filter
+server.add(client.encode(doc_ids, embeddings))
+top_ids, downloaded = client.search(server, query_embedding, k=10)
+```
+
+## Limitations
+
+Every searchable index has these limits. They are stated here, not hidden.
+
+- **Documents the attacker already holds.** An attacker who holds a document can tell
+  which bucket it falls in, so membership of *known* text is not hidden. Buckets bound
+  what leaks about documents the attacker does *not* hold.
+- **Query access pattern.** The server sees which buckets each query fetches, i.e.
+  the topic of the query at the same ≤ log₂(#buckets)-bit granularity. Hiding this
+  needs PIR or ORAM; see Compass and Pacmann in the [literature](docs/literature.md).
+- **Bandwidth scales with corpus size.** At a fixed download per query, the number of
+  buckets grows with N, and so does the bit bound (logarithmically). For corpora
+  in the millions, cryptographic private search is the right tool.
+- **Centroids are part of the secret.** They live on the client next to the key.
+- **Evaluation scope.** Results cover one encoder and one Turkish dataset.
+  The attacker model is known-plaintext plus a public corpus.
+  Text-level inversion is phase 3.
 
 ## Why it breaks: the math in four lines
 
@@ -80,6 +166,7 @@ pip install -r requirements.txt
 pytest -q                                          # unit tests (~15 s)
 python experiments/benchmark.py --data synthetic   # no downloads
 python experiments/benchmark.py --data turkish     # ~10 min on 4 CPU cores
+python experiments/defense_benchmark.py            # a few minutes, reuses the Turkish cache
 ```
 
 Data: the [`emrecan/all-nli-tr`](https://huggingface.co/datasets/emrecan/all-nli-tr)
@@ -87,21 +174,20 @@ Data: the [`emrecan/all-nli-tr`](https://huggingface.co/datasets/emrecan/all-nli
 [NLI-TR](https://huggingface.co/datasets/boun-tabi/nli_tr). NLI-TR is the Turkish
 translation of SNLI and MultiNLI (Budur, Özçelik, Güngör, Potts. *Data and
 Representation for Turkish Natural Language Inference.* EMNLP 2020) and keeps their
-licenses. We use only the `anchor` and `positive` sentences. Stored documents and the attacker's public corpus are disjoint sets of
-anchor sentences, and queries are paraphrases of stored documents. Encoder:
+licenses. We use only the `anchor` and `positive` sentences. Stored documents and
+the attacker's public corpus are disjoint sets of anchor sentences, and queries are paraphrases of stored documents. Encoder:
 [`paraphrase-multilingual-MiniLM-L12-v2`](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2).
 
 ## Roadmap
 
 - [x] **Phase 1: attack lab.** Schemes, known-plaintext and ciphertext-only attacks,
       Turkish benchmark.
-- [ ] **Phase 2: end-to-end text recovery.** Feed recovered vectors to an embedding
-      inverter (vec2text / GEIA-style) to show "ciphertext → readable sentence".
-- [ ] **Phase 3: defenses that survive the lab.**
-  - A two-stage design: a heavily-noised server-side index for coarse candidates,
-    plus AES-GCM-encrypted exact vectors reranked on the client.
-  - Metric-DP noise and secret dimensionality reduction.
-  - Comparison against cryptographic private search (Compass, Pacmann).
+- [x] **Phase 2: defenses under the same attacker.**
+  - Two-stage cloak with client rerank.
+  - Label-only buckets with AES-GCM payloads and a log₂(#buckets) leakage bound.
+- [ ] **Phase 3: end-to-end text recovery.** Feed recovered vectors to an embedding
+      inverter (vec2text / GEIA-style) to translate "attacker cosine" into readable
+      sentences, for both the cloak and the bucket design.
 - [ ] **Phase 4: `vecleak audit`.** A CLI that runs every attack against *your*
       protection scheme and vector store and reports the utility/leakage trade-off.
 
@@ -116,9 +202,11 @@ embedding-level DP, and cryptographic private nearest-neighbour search.
 ```
 vecleak/core.py          VectorCloak: rotation / permutation + scale + ball noise
 vecleak/attacks.py       Procrustes and alignment attacks, leakage metrics
+vecleak/defense.py       label-only buckets: ClusteredClient, InMemoryServer, label_attack
 vecleak/metrics.py       recall@k
-experiments/benchmark.py
-tests/test_vecleak.py
-results/               CSV + figures from the Turkish benchmark
+experiments/benchmark.py           attacks on distance-preserving cloaks
+experiments/defense_benchmark.py   all designs under one attacker
+tests/                   unit tests (18)
+results/                 CSV + figures from the Turkish benchmarks
 docs/literature.md
 ```

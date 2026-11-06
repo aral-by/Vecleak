@@ -1,0 +1,33 @@
+design,setting,recall_at_10,kb_per_query,attack_cosine,topic_leak_at_1,reidentification
+no access (reference),-,nan,0.0,0.2521,0.001,0.0
+distance-preserving cloak,beta=0.0,1.0,4.0625,1.0,1.0,1.0
+distance-preserving cloak,beta=0.1,0.95,4.0625,0.9938,0.9475,1.0
+distance-preserving cloak,beta=0.2,0.9068,4.0625,0.9756,0.902,1.0
+distance-preserving cloak,beta=0.3,0.8716,4.0625,0.9469,0.845,1.0
+distance-preserving cloak,beta=0.5,0.7752,4.0625,0.8679,0.776,1.0
+distance-preserving cloak,beta=0.8,0.6208,4.0625,0.7321,0.641,1.0
+distance-preserving cloak,beta=1.2,0.4072,4.0625,0.5669,0.477,1.0
+cloak + client rerank,"beta=0.3,K=300",1.0,121.875,0.9467,0.861,1.0
+cloak + client rerank,"beta=0.6,K=300",1.0,121.875,0.8227,0.714,1.0
+cloak + client rerank,"beta=1.0,K=300",0.988,121.875,0.6461,0.5595,1.0
+cloak + client rerank,"beta=1.5,K=300",0.851,121.875,0.4727,0.349,0.997
+cloak + client rerank,"beta=2.0,K=300",0.578,121.875,0.3491,0.2105,0.9455
+label-only buckets,"clusters=16,nprobe=2",0.8504,594.2503,0.4805,0.005,0.0005
+label-only buckets,"clusters=16,nprobe=4",0.94,1142.5196,0.4805,0.005,0.0005
+label-only buckets,"clusters=16,nprobe=8",0.9826,2172.4381,0.4805,0.005,0.0005
+label-only buckets,"clusters=32,nprobe=2",0.7896,282.607,0.5158,0.009,0.003
+label-only buckets,"clusters=32,nprobe=4",0.8894,541.4061,0.5158,0.009,0.003
+label-only buckets,"clusters=32,nprobe=8",0.955,1051.5976,0.5158,0.009,0.003
+label-only buckets,"clusters=32,nprobe=16",0.9848,2081.8939,0.5158,0.009,0.003
+label-only buckets,"clusters=64,nprobe=2",0.746,142.0315,0.5413,0.024,0.0055
+label-only buckets,"clusters=64,nprobe=4",0.8608,275.4131,0.5413,0.024,0.0055
+label-only buckets,"clusters=64,nprobe=8",0.9282,533.6752,0.5413,0.024,0.0055
+label-only buckets,"clusters=64,nprobe=16",0.97,1044.6922,0.5413,0.024,0.0055
+label-only buckets,"clusters=128,nprobe=2",0.6944,74.1975,0.5519,0.0295,0.006
+label-only buckets,"clusters=128,nprobe=4",0.8104,143.6516,0.5519,0.0295,0.006
+label-only buckets,"clusters=128,nprobe=8",0.8984,279.0027,0.5519,0.0295,0.006
+label-only buckets,"clusters=128,nprobe=16",0.9506,535.9299,0.5519,0.0295,0.006
+label-only buckets,"clusters=256,nprobe=2",0.6452,37.7601,0.542,0.043,0.005
+label-only buckets,"clusters=256,nprobe=4",0.7722,73.8262,0.542,0.043,0.005
+label-only buckets,"clusters=256,nprobe=8",0.8686,142.0656,0.542,0.043,0.005
+label-only buckets,"clusters=256,nprobe=16",0.9364,271.7439,0.542,0.043,0.005

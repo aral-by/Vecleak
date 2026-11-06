@@ -1,4 +1,5 @@
 numpy>=1.26
+cryptography>=42
 matplotlib>=3.8
 pytest>=8
 # only needed for --data turkish
