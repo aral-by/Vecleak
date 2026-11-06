@@ -1,0 +1,19 @@
+language,encoder,dim,scheme,verdict,coa_gain,coa_topic_leak,kpa50_reid,kpa100_reid,kpa1000_gain,kpa1000_topic_leak,knn_overlap,label_bits
+Turkish,paraphrase-multilingual-MiniLM-L12-v2,384,rotate-and-perturb β=0.2,CRITICAL,0.767,0.604,0.836,0.999,0.973,0.89,0.899,nan
+Turkish,paraphrase-multilingual-MiniLM-L12-v2,384,shuffle-and-perturb β=0.5,CRITICAL,0.612,0.495,0.642,0.993,0.895,0.669,0.762,nan
+Turkish,paraphrase-multilingual-MiniLM-L12-v2,384,label-only buckets (128),LOW,,,0.0,0.0,0.402,0.027,nan,6.9
+Turkish,multilingual-e5-small,384,rotate-and-perturb β=0.2,CRITICAL,-0.256,0.114,0.333,0.935,0.79,0.594,0.679,nan
+Turkish,multilingual-e5-small,384,shuffle-and-perturb β=0.5,HIGH,-1.16,0.02,0.041,0.206,0.441,0.174,0.253,nan
+Turkish,multilingual-e5-small,384,label-only buckets (128),LOW,,,0.0,0.0,0.151,0.028,nan,6.77
+Turkish,distiluse-base-multilingual-cased-v2,512,rotate-and-perturb β=0.2,CRITICAL,0.421,0.281,0.369,0.964,0.964,0.908,0.902,nan
+Turkish,distiluse-base-multilingual-cased-v2,512,shuffle-and-perturb β=0.5,CRITICAL,0.319,0.23,0.259,0.906,0.842,0.68,0.767,nan
+Turkish,distiluse-base-multilingual-cased-v2,512,label-only buckets (128),LOW,,,0.0,0.0,0.313,0.039,nan,6.83
+English,all-MiniLM-L6-v2,384,rotate-and-perturb β=0.2,CRITICAL,0.485,0.302,0.632,0.994,0.97,0.889,0.883,nan
+English,all-MiniLM-L6-v2,384,shuffle-and-perturb β=0.5,CRITICAL,0.386,0.232,0.45,0.969,0.858,0.652,0.715,nan
+English,all-MiniLM-L6-v2,384,label-only buckets (128),LOW,,,0.0,0.0,0.326,0.027,nan,6.88
+English,multilingual-e5-small,384,rotate-and-perturb β=0.2,CRITICAL,0.056,0.216,0.434,0.962,0.835,0.665,0.729,nan
+English,multilingual-e5-small,384,shuffle-and-perturb β=0.5,HIGH,-0.665,0.077,0.088,0.453,0.534,0.25,0.345,nan
+English,multilingual-e5-small,384,label-only buckets (128),LOW,,,0.001,0.001,0.212,0.022,nan,6.89
+English,gtr-t5-base,768,rotate-and-perturb β=0.2,CRITICAL,-0.086,0.112,0.288,0.979,0.922,0.82,0.854,nan
+English,gtr-t5-base,768,shuffle-and-perturb β=0.5,CRITICAL,-0.45,0.036,0.101,0.779,0.721,0.6,0.626,nan
+English,gtr-t5-base,768,label-only buckets (128),LOW,,,0.0,0.0,0.147,0.029,nan,6.74
